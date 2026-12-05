@@ -16,8 +16,5 @@ theorem OMA.solution : type_of% @OMA.S_mo_428554.main := by
   rw [h1, intervalIntegral.integral_finsetSum (fun k _ => (continuous_pow k).intervalIntegrable _ _)]
   simp only [integral_pow, one_pow, ne_eq, Nat.add_eq_zero_iff, one_ne_zero, and_false,
     not_false_eq_true, zero_pow, sub_zero]
-  rw [Finset.sum_bij (fun k _ => k + 1)]
-  · intro a ha; simp only [Finset.mem_range] at ha; simp only [Finset.mem_Icc]; omega
-  · intro a _ b _ h; omega
-  · intro b hb; simp only [Finset.mem_Icc] at hb; exact ⟨b - 1, by simp; omega, by omega⟩
-  · intro a _; push_cast; ring
+  rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sum_range]
+  simp [Nat.cast_add, add_comm]
