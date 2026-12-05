@@ -19,14 +19,8 @@ theorem isSquare_of_odd_sigma : ∀ N : ℕ, Odd N → Odd (sigma 1 N) → IsSqu
     intro hN hs
     have hpodd : Odd p := (Nat.odd_pow_iff (by omega)).mp hN
     rw [sigma_one_apply_prime_pow hp] at hs
-    have hpar : (k + 1) % 2 = 1 :=
-      Nat.odd_iff.mp (by
-        simpa [Finset.odd_sum_iff_odd_card_odd, hpodd.pow] using hs)
-    have hk2 : k % 2 = 0 := by omega
-    refine ⟨p ^ (k / 2), ?_⟩
-    rw [← pow_add]
-    congr 1
-    omega
+    apply Even.isSquare_pow
+    simpa [Finset.odd_sum_iff_odd_card_odd, hpodd.pow, Nat.odd_add_one] using hs
   | zero => intro h; exact absurd h (by decide)
   | one => intro _ _; exact ⟨1, rfl⟩
   | coprime a b ha hb hab iha ihb =>
